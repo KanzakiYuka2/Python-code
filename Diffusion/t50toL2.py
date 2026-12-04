@@ -40,7 +40,7 @@ else:
     method_factor = 7.2
     time_symbol = r"t_{50}"
     method_name = "Half-time method"
-    output_image = "PEEK_t50_vs_L2.png"
+    output_image = "PP_t50_vs_L2.png"
 
 
 # =========================
