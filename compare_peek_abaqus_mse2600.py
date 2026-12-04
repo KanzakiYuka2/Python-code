@@ -19,8 +19,8 @@ import matplotlib.pyplot as plt
 # 1. SETTINGS: EDIT HERE FIRST
 # ============================================================
 BASE_DIR = Path(__file__).resolve().parent
-ABAQUS_RPT = BASE_DIR / "PP_1mm_RFL.rpt"
-MSE_CSV = BASE_DIR / "Diffusion" / "mse2600_log_20261117_1.csv"
+ABAQUS_RPT = BASE_DIR / "PP_3mm_RFL_2.rpt"
+MSE_CSV = BASE_DIR / "Diffusion" / "mse2600_log_20261124_1.csv"
 OUTPUT_DIR = BASE_DIR / "comparison_results"
 
 # Geometric scaling: 2D width x assumed unit out-of-plane depth.
@@ -34,12 +34,12 @@ EXP_AREA_MM2 = 41.0 * 41.0
 RFL_SIGN = +1.0
 
 # Ideal-gas conversion: Q(Pa*m^3/s) = (mass flow kg/s) * R*T/M_He.
-TEMPERATURE_K = 290.45
+TEMPERATURE_K = 288.55
 GAS_CONSTANT = 8.314462618     # Pa*m^3/(mol*K)
 HE_MOLAR_MASS_KG_MOL = 4.002602e-3
 
 # Match the standalone experimental t50 settings (no FINE_TEST filter).
-TRIM_FRONT_MINUTES = 6.0
+TRIM_FRONT_MINUTES = 5.0
 TRIM_BACK_MINUTES = 0.0
 HE_START_DELAY_MINUTES =1.0
 BASELINE_MINUTES = 1.0
@@ -412,7 +412,7 @@ def main(argv=None):
     plt.xlim(x_min, x_max)
     plt.xlabel("Time [s]")
     plt.ylabel(r"He leak rate [Pa $\cdot$ m$^3$/s]", fontsize=Y_AXIS_LABEL_FONT_SIZE_PT)
-    plt.title("PP 1 mm: absolute leak-rate comparison")
+    plt.title("PP 3 mm: absolute leak-rate comparison")
     plt.grid(alpha=0.25)
     plt.legend() 
     save_fig("01_absolute_leak_rate.png")
@@ -430,7 +430,7 @@ def main(argv=None):
     plt.xlim(x_min, x_max)
     plt.xlabel("Time [s]")
     plt.ylabel("Normalized flow / reference [-]", fontsize=Y_AXIS_LABEL_FONT_SIZE_PT)
-    plt.title("PP 1 mm: normalized permeation response")
+    plt.title("PP 3 mm: normalized permeation response")
     plt.grid(alpha=0.25)
     plt.legend()
     save_fig("02_normalized_comparison.png")
@@ -446,7 +446,7 @@ def main(argv=None):
     plt.xlim(x_min, x_max)
     plt.xlabel("Time [s]")
     plt.ylabel(r"He leak rate [Pa $\cdot$ m$^3$/s] (log)", fontsize=Y_AXIS_LABEL_FONT_SIZE_PT)
-    plt.title("PP 1 mm: early-time comparison (log scale)")
+    plt.title("PP 3 mm: early-time comparison (log scale)")
     plt.grid(alpha=0.25, which="both")
     plt.legend()
     save_fig("03_log_leak_rate.png")
@@ -472,7 +472,7 @@ def main(argv=None):
     norm_rmse = (float(np.sqrt(np.mean((aligned["exp_norm"] - aligned["sim_norm"]) ** 2)))
                  if len(aligned) else float("nan"))
     summary = (
-        "PP 1 mm: Abaqus vs MSE-2600 (NO FITTING)\n"
+        "PP 3 mm: Abaqus vs MSE-2600 (NO FITTING)\n"
         "=====================================================\n"
         f"RPT rows: {len(sim)}, MSE retained post-He rows: {len(exp)}\n"
         f"Model area: {model_area_mm2:.6g} mm^2 (assumed depth={MODEL_OUT_OF_PLANE_MM} mm)\n"
