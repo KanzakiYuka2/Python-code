@@ -1,0 +1,29 @@
+PP 3 mm: Abaqus vs MSE-2600 (NO FITTING)
+=====================================================
+RPT rows: 121, MSE retained post-He rows: 3575
+Model area: 40 mm^2 (assumed depth=1.0 mm)
+Experiment area: 1681 mm^2
+Area factor: 42.025
+RFL -> Q factor: 2.51895598e+07 (Pa*m^3/s)/(kg/s)
+Background method: pre-He median, background: 4.88000000e-11 Pa*m^3/s
+Experimental zero time at elapsed_s=364.028
+Trim before He: True, removed rows: 30
+Abaqus final RFL: 7.02401000e-15 (mass-unit/s)
+Abaqus reference Q: 1.76931720e-07 Pa*m^3/s
+MSE reference Q (final 5 min mode minus baseline): 1.76951200e-07 Pa*m^3/s
+MSE Q_initial=4.880000000000e-11, Q_SS=1.770000000000e-07, Q_50=8.852440000000e-08
+MSE post-He maximum Q (raw): 1.78000000e-07 Pa*m^3/s
+Abaqus / MSE reference ratio: 0.999890
+Abaqus t50 (with chosen reference): 2031.33071 s
+MSE t50 (with chosen reference): 2008.74000 s
+t50 difference (MSE - Abaqus): -22.59071 s
+Overlap RMSE [Pa*m^3/s]: 2.81327241e-09
+Overlap normalized RMSE: 0.015823
+
+CAUTIONS:
+- RFL is assumed kg/s, requiring consistent Abaqus unit conventions.
+- Abaqus 2D out-of-plane depth is ASSUMED 1 mm until verified.
+- Final experimental mode is a REFERENCE, not proven steady state.
+- Experimental time zero is not automatically He exposure onset.
+- All positive experimental samples are used, matching the standalone t50 script.
+- RMSE is descriptive only; no parameter fitting has been performed.

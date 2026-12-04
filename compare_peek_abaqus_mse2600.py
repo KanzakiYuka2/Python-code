@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 # 1. SETTINGS: EDIT HERE FIRST
 # ============================================================
 BASE_DIR = Path(__file__).resolve().parent
-ABAQUS_RPT = BASE_DIR / "PP_3mm_RFL_2.rpt"
+ABAQUS_RPT = BASE_DIR / "PP_3mm_RFL_22.rpt"
 MSE_CSV = BASE_DIR / "Diffusion" / "mse2600_log_20261124_1.csv"
 OUTPUT_DIR = BASE_DIR / "comparison_results"
 
