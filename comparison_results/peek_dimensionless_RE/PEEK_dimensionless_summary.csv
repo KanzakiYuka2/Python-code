@@ -1,0 +1,4 @@
+thickness_mm,date,source,rows,onset_elapsed_s,flow_reference_Pa_m3_s,t50_s,t50_over_L2_s_mm2,tau50
+1.0,2026-10-30,comparison_results/PEEK_1mm_RFL_RE_mse2600_filtered.csv,4020,240.0,2.28e-07,1255.318,1255.318,1.0
+2.0,2026-10-20,comparison_results/PEEK_2mm_RE_mse2600_filtered.csv,6894,360.0,6.92e-08,2562.055,640.51375,0.5102402339486887
+3.0,2026-11-04,comparison_results/PEEK_3mm_RFL_RE_mse2600_filtered.csv,33040,1020.0,7.03e-08,5787.2105,643.0233888888889,0.5122394396391104

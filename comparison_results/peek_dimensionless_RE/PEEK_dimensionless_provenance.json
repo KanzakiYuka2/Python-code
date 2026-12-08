@@ -1,0 +1,49 @@
+{
+  "reference_time_s": 1255.318,
+  "reference_thickness_mm": 1.0,
+  "definition": "tau=(t/t50_ref)*(L_ref/L)^2; normalized=stored Q/Q_ref",
+  "assumptions": [
+    "Uses existing smoothed exports, no additional smoothing or fitting",
+    "Stored zero times are retained, not independently confirmed He onset",
+    "No background subtraction in selected legacy exports",
+    "End-value references are not proven steady states",
+    "Identical temperature/pressure/material state not established",
+    "RE series only; July measurements excluded",
+    "2 mm identity follows PEEK_2mm_RE filename; its legacy summary heading says PP 3 mm"
+  ],
+  "datasets": [
+    {
+      "thickness_mm": 1.0,
+      "date": "2026-10-30",
+      "source": "comparison_results/PEEK_1mm_RFL_RE_mse2600_filtered.csv",
+      "rows": 4020,
+      "onset_elapsed_s": 240.0,
+      "flow_reference_Pa_m3_s": 2.28e-07,
+      "t50_s": 1255.318,
+      "t50_over_L2_s_mm2": 1255.318,
+      "tau50": 1.0
+    },
+    {
+      "thickness_mm": 2.0,
+      "date": "2026-10-20",
+      "source": "comparison_results/PEEK_2mm_RE_mse2600_filtered.csv",
+      "rows": 6894,
+      "onset_elapsed_s": 360.0,
+      "flow_reference_Pa_m3_s": 6.92e-08,
+      "t50_s": 2562.055,
+      "t50_over_L2_s_mm2": 640.51375,
+      "tau50": 0.5102402339486887
+    },
+    {
+      "thickness_mm": 3.0,
+      "date": "2026-11-04",
+      "source": "comparison_results/PEEK_3mm_RFL_RE_mse2600_filtered.csv",
+      "rows": 33040,
+      "onset_elapsed_s": 1020.0,
+      "flow_reference_Pa_m3_s": 7.03e-08,
+      "t50_s": 5787.2105,
+      "t50_over_L2_s_mm2": 643.0233888888889,
+      "tau50": 0.5122394396391104
+    }
+  ]
+}
