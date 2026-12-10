@@ -6,11 +6,12 @@
 # =========================================================
 
 # MSE2600 leak rates are already in Pa m^3/s.
-# Use the steady-state value reported by mse2600_t50_diffusion.py.
-Q_SS_PA_M3_S = 1.77e-7
+# Use Initial Q and Steady-state Q_SS from the same t50 analysis.
+Q_INITIAL_PA_M3_S = 1.86e-9
+Q_SS_PA_M3_S = 3.34e-7
 
 # Specimen dimensions.
-THICKNESS_MM = 3.0
+THICKNESS_MM = 1.0
 EXPOSED_WIDTH_MM = 41.0
 EXPOSED_HEIGHT_MM = 41.0
 
@@ -20,7 +21,7 @@ UPSTREAM_HE_PRESSURE_PA = 106325.0
 DOWNSTREAM_HE_PRESSURE_PA = 1.4
 
 # Measurement temperature.
-TEMPERATURE_C = 15.4
+TEMPERATURE_C = 25.0
 
 
 # =========================================================
@@ -30,8 +31,11 @@ TEMPERATURE_C = 15.4
 R = 8.314462618                 # Pa m^3/(mol K)
 BARRER_SI = 3.348e-16           # mol m/(m^2 s Pa) per Barrer
 
-if Q_SS_PA_M3_S <= 0:
-    raise ValueError("Q_SS_PA_M3_S must be greater than zero.")
+if Q_INITIAL_PA_M3_S < 0:
+    raise ValueError("Q_INITIAL_PA_M3_S must be nonnegative.")
+
+if Q_SS_PA_M3_S <= Q_INITIAL_PA_M3_S:
+    raise ValueError("The steady-state leak rate must exceed the initial leak rate.")
 
 if THICKNESS_MM <= 0:
     raise ValueError("THICKNESS_MM must be greater than zero.")
@@ -58,9 +62,10 @@ area_m2 = (
     * EXPOSED_HEIGHT_MM * 1e-3
 )
 delta_p_pa = UPSTREAM_HE_PRESSURE_PA - DOWNSTREAM_HE_PRESSURE_PA
+q_net_pa_m3_s = Q_SS_PA_M3_S - Q_INITIAL_PA_M3_S
 
 # Convert vacuum throughput (Pa m^3/s) to molar flow (mol/s).
-molar_flow_mol_s = Q_SS_PA_M3_S / (R * temperature_k)
+molar_flow_mol_s = q_net_pa_m3_s / (R * temperature_k)
 
 # P = n_dot L / (A delta_p)
 permeability_si = (
@@ -80,7 +85,9 @@ print()
 print("=" * 68)
 print("MSE2600 Helium Permeability Calculation")
 print("=" * 68)
+print(f"Initial Q                : {Q_INITIAL_PA_M3_S:.12e} Pa m^3/s")
 print(f"Q_SS                     : {Q_SS_PA_M3_S:.12e} Pa m^3/s")
+print(f"Net Q                    : {q_net_pa_m3_s:.12e} Pa m^3/s")
 print(f"Molar flow               : {molar_flow_mol_s:.12e} mol/s")
 print(f"Specimen thickness       : {thickness_m:.12e} m")
 print(f"Exposed area             : {area_m2:.12e} m^2")
