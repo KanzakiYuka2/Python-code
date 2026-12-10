@@ -5,8 +5,8 @@ Usage:
     python compare_peek_abaqus_mse2600.py
     python compare_peek_abaqus_mse2600.py --he-start-min 10
 
-Put this script, PEEK_1mm_RFL_total.rpt, and mse2600_log_20260716_1.csv
-in the same folder. Review physical assumptions and CONFIG before use.
+Input paths and analysis settings are defined below. Review the physical
+assumptions before use.
 """
 from pathlib import Path
 import argparse
@@ -19,8 +19,8 @@ import matplotlib.pyplot as plt
 # 1. SETTINGS: EDIT HERE FIRST
 # ============================================================
 BASE_DIR = Path(__file__).resolve().parent
-ABAQUS_RPT = BASE_DIR / "PP_3mm_RFL_22.rpt"
-MSE_CSV = BASE_DIR / "Diffusion" / "mse2600_log_20261124_1.csv"
+ABAQUS_RPT = BASE_DIR / "PEEK_1mm_fixedtemp_RFL.rpt"
+MSE_CSV = BASE_DIR / "Diffusion" / "mse2600_log_20261210_1.csv"
 OUTPUT_DIR = BASE_DIR / "comparison_results"
 
 # Geometric scaling: 2D width x assumed unit out-of-plane depth.
@@ -34,12 +34,12 @@ EXP_AREA_MM2 = 41.0 * 41.0
 RFL_SIGN = +1.0
 
 # Ideal-gas conversion: Q(Pa*m^3/s) = (mass flow kg/s) * R*T/M_He.
-TEMPERATURE_K = 288.55
+TEMPERATURE_K = 298.15
 GAS_CONSTANT = 8.314462618     # Pa*m^3/(mol*K)
 HE_MOLAR_MASS_KG_MOL = 4.002602e-3
 
 # Match the standalone experimental t50 settings (no FINE_TEST filter).
-TRIM_FRONT_MINUTES = 5.0
+TRIM_FRONT_MINUTES = 7.0
 TRIM_BACK_MINUTES = 0.0
 HE_START_DELAY_MINUTES =1.0
 BASELINE_MINUTES = 1.0
@@ -361,13 +361,15 @@ def main(argv=None):
     exp["q_raw_Pa_m3_s"] = exp["leak_rate"]
     background = q_initial
     exp["q_corrected_Pa_m3_s"] = exp["leak_rate"] - background
-    # Interpolation is for plotting/export only; t50 uses the processed grid.
-    exp["q_smooth_Pa_m3_s"] = np.interp(
-        exp["time_s"], processed["time_from_he_s"], processed["q_smooth"]
-    ) - background
     removed_rows = int((exp["time_s"] < 0).sum()) if TRIM_BEFORE_HE else 0
     if TRIM_BEFORE_HE:
         exp = exp.loc[exp["time_s"] >= 0].copy().reset_index(drop=True)
+
+    # Interpolation is for plotting/export only; t50 uses the processed grid.
+    q_smooth_measured = np.interp(
+        exp["time_s"], processed["time_from_he_s"], processed["q_smooth"]
+    )
+    exp["q_smooth_Pa_m3_s"] = q_smooth_measured - background
 
     if SIM_REFERENCE_LAST_S > 0:
         sim_ref = last_window_reference(sim, "time_s", "q_Pa_m3_s", SIM_REFERENCE_LAST_S)
@@ -412,7 +414,7 @@ def main(argv=None):
     plt.xlim(x_min, x_max)
     plt.xlabel("Time [s]")
     plt.ylabel(r"He leak rate [Pa $\cdot$ m$^3$/s]", fontsize=Y_AXIS_LABEL_FONT_SIZE_PT)
-    plt.title("PP 3 mm: absolute leak-rate comparison")
+    plt.title("PEEK 1 mm: absolute leak-rate comparison")
     plt.grid(alpha=0.25)
     plt.legend() 
     save_fig("01_absolute_leak_rate.png")
@@ -430,23 +432,23 @@ def main(argv=None):
     plt.xlim(x_min, x_max)
     plt.xlabel("Time [s]")
     plt.ylabel("Normalized flow / reference [-]", fontsize=Y_AXIS_LABEL_FONT_SIZE_PT)
-    plt.title("PP 3 mm: normalized permeation response")
+    plt.title("PEEK 1 mm: normalized permeation response")
     plt.grid(alpha=0.25)
     plt.legend()
     save_fig("02_normalized_comparison.png")
 
-    # Log plot: use positive values only.
+    # Log plot: use the t50 smoothing and keep the measured baseline.
     plt.figure(figsize=(28.0 / 2.54, 18.0 / 2.54))
-    s = sim["q_Pa_m3_s"] > 0
-    e = exp["q_smooth_Pa_m3_s"] > 0
-    plt.semilogy(sim.loc[s, "time_s"], sim.loc[s, "q_Pa_m3_s"],
+    sim_positive = sim["q_Pa_m3_s"] > 0
+    exp_positive = q_smooth_measured > 0
+    plt.semilogy(sim.loc[sim_positive, "time_s"], sim.loc[sim_positive, "q_Pa_m3_s"],
                  label="Abaqus", ls="-", lw=2.1)
-    plt.semilogy(exp.loc[e, "time_s"], exp.loc[e, "q_smooth_Pa_m3_s"],
+    plt.semilogy(exp.loc[exp_positive, "time_s"], q_smooth_measured[exp_positive],
                  label="MSE-2600", ls="None", marker=".", ms=EXPERIMENT_MARKER_SIZE_PT)
     plt.xlim(x_min, x_max)
     plt.xlabel("Time [s]")
     plt.ylabel(r"He leak rate [Pa $\cdot$ m$^3$/s] (log)", fontsize=Y_AXIS_LABEL_FONT_SIZE_PT)
-    plt.title("PP 3 mm: early-time comparison (log scale)")
+    plt.title("PEEK 1 mm: early-time comparison (log scale)")
     plt.grid(alpha=0.25, which="both")
     plt.legend()
     save_fig("03_log_leak_rate.png")
@@ -472,14 +474,15 @@ def main(argv=None):
     norm_rmse = (float(np.sqrt(np.mean((aligned["exp_norm"] - aligned["sim_norm"]) ** 2)))
                  if len(aligned) else float("nan"))
     summary = (
-        "PP 3 mm: Abaqus vs MSE-2600 (NO FITTING)\n"
+        "PEEK 1 mm: Abaqus vs MSE-2600 (NO FITTING)\n"
         "=====================================================\n"
+        f"MSE input CSV: {MSE_CSV.resolve()}\n"
         f"RPT rows: {len(sim)}, MSE retained post-He rows: {len(exp)}\n"
         f"Model area: {model_area_mm2:.6g} mm^2 (assumed depth={MODEL_OUT_OF_PLANE_MM} mm)\n"
         f"Experiment area: {EXP_AREA_MM2:.6g} mm^2\n"
         f"Area factor: {area_ratio:.8g}\n"
         f"RFL -> Q factor: {convert_factor:.8e} (Pa*m^3/s)/(kg/s)\n"
-        f"Background method: pre-He median, background: {background:.8e} Pa*m^3/s\n"
+        f"MSE background (pre-He median): {background:.8e} Pa*m^3/s\n"
         f"Experimental zero time at elapsed_s={time_zero_s:.3f}\n"
         f"Trim before He: {TRIM_BEFORE_HE}, removed rows: {removed_rows}\n"
         f"Abaqus final RFL: {sim['rfl_raw'].iloc[-1]:.8e} (mass-unit/s)\n"
