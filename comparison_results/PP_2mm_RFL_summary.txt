@@ -1,11 +1,16 @@
 PP 2 mm: Abaqus vs MSE-2600 (NO FITTING)
 =====================================================
+MSE input CSV: /Users/limkenneth/Python code/Diffusion/mse2600_log_20261112_2.csv
+Abaqus input RPT: /Users/limkenneth/Python code/PP_2mm_RFL.rpt
+Conversion temperature: 15.30 °C
+MSE front trim: 8 min before baseline estimation
+MSE selection: all positive readings
 RPT rows: 121, MSE retained post-He rows: 2992
 Model area: 40 mm^2 (assumed depth=1.0 mm)
 Experiment area: 1681 mm^2
 Area factor: 42.025
 RFL -> Q factor: 2.51808301e+07 (Pa*m^3/s)/(kg/s)
-Background method: pre-He median, background: 2.97500000e-10 Pa*m^3/s
+MSE background (pre-He median): 2.97500000e-10 Pa*m^3/s
 Experimental zero time at elapsed_s=542.154
 Trim before He: True, removed rows: 30
 Abaqus final RFL: 1.32891000e-14 (mass-unit/s)

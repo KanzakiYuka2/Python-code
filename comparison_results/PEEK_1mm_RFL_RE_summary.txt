@@ -1,28 +1,34 @@
 PEEK 1 mm: Abaqus vs MSE-2600 (NO FITTING)
 =====================================================
-RPT rows: 121, MSE FINE_TEST rows: 4020
+MSE input CSV: /Users/limkenneth/Python code/Diffusion/mse2600_log_20261030_1.csv
+Abaqus input RPT: /Users/limkenneth/Python code/PEEK_1mm_RFL_RE.rpt
+Conversion temperature: 18.50 °C
+MSE front trim: 0 min before baseline estimation
+MSE selection: FINE_TEST only
+RPT rows: 121, MSE retained post-He rows: 4020
 Model area: 40 mm^2 (assumed depth=1.0 mm)
 Experiment area: 1681 mm^2
 Area factor: 42.025
 RFL -> Q factor: 2.54601806e+07 (Pa*m^3/s)/(kg/s)
-Background method: none, background: 0.00000000e+00 Pa*m^3/s
+MSE background (pre-He median): 6.44000000e-11 Pa*m^3/s
 Experimental zero time at elapsed_s=240.000
 Trim before He: True, removed rows: 118
 Abaqus final RFL: 8.95501000e-15 (mass-unit/s)
 Abaqus reference Q: 2.27996172e-07 Pa*m^3/s
-MSE reference Q (last 300 s median): 2.28000000e-07 Pa*m^3/s
-MSE FINE_TEST maximum Q (raw): 2.29000000e-07 Pa*m^3/s
-Abaqus / MSE reference ratio: 0.999983
+MSE reference Q (final 5 min mode minus baseline): 2.27935600e-07 Pa*m^3/s
+MSE Q_initial=6.440000000000e-11, Q_SS=2.280000000000e-07, Q_50=1.140322000000e-07
+MSE post-He maximum Q (raw): 2.29000000e-07 Pa*m^3/s
+Abaqus / MSE reference ratio: 1.000266
 Abaqus t50 (with chosen reference): 1283.32093 s
-MSE t50 (with chosen reference): 1255.31800 s
-t50 difference (MSE - Abaqus): -28.00293 s
-Overlap RMSE [Pa*m^3/s]: 1.25117117e-09
-Overlap normalized RMSE: 0.005490
+MSE t50 (with chosen reference): 1252.50900 s
+t50 difference (MSE - Abaqus): -30.81193 s
+Overlap RMSE [Pa*m^3/s]: 1.34914253e-09
+Overlap normalized RMSE: 0.005889
 
 CAUTIONS:
 - RFL is assumed kg/s, requiring consistent Abaqus unit conventions.
 - Abaqus 2D out-of-plane depth is ASSUMED 1 mm until verified.
-- Final experimental 300 s median is a REFERENCE, not proven steady state.
+- Final experimental mode is a REFERENCE, not proven steady state.
 - Experimental time zero is not automatically He exposure onset.
-- FINE_TEST selection removes VENTING/TEST_READY but not a He supply change.
+- Positive FINE_TEST samples are used, preserving the original run selection.
 - RMSE is descriptive only; no parameter fitting has been performed.
