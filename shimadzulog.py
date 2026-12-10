@@ -14,7 +14,7 @@ import serial
 # =========================================================
 
 # デバイスマネージャーで確認したCOMポート
-SERIAL_PORT = "COM4"
+SERIAL_PORT = "COM3"
 
 # MSE-2600の通信速度
 BAUDRATE = 9600
